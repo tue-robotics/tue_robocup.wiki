@@ -17,7 +17,7 @@ It is advisable to have some experience with both of these tools, therefore you 
 
 ## Preparations
 
-In your user folder, create a new package called *challenge_<NAME OF challenge>* and add *[[robot_skills]]*, *[[robot_smach_states]]* to the dependencies. For example:
+In your user folder, create a new package called *challenge_<NAME OF challenge>* and add [robot_skills](https://github.com/tue-robotics/robot_skills), [robot_smach_states](https://github.com/tue-robotics/robot_smach_states) to the dependencies. For example:
 
 ```bash
 roscreate-pkg <NAME OF PACKAGE> robot_skills robot_smach_states
@@ -89,25 +89,24 @@ Amigo needs an initial pose to know exactly where it is, e.g. in front of the do
 To set this, you can use the Set_initial_pose-state: Set_initial_pose(robot, <name of the initial base_pose>).
 It is included in the high-level state StartChallengeRobust
 
-## Tips
+## Tips and notes
 
-* Remember that almost every state should have a fallback in case of failure, otherwise you will get unexpected behaviour
+* Remember that almost every state should have a fallback in case of failure, otherwise the challenge can fail.
 * Avoid using global variables, its makes it much harder to debug
-* Avoid using the reasoner as storage for smaller variables, such as counters. Querying the Reasoner takes more time than just reading a local variable
-* You can exchange information between states in two ways:
-** Use the reasoner as a database, so you assert something and then query it back
-** Pass [User Data](http://wiki.ros.org/smach/Tutorials/User%20Data) between states (recommended)
+* To pass data between states, you an use [[Designators]] or pass around [User Data](http://wiki.ros.org/smach/Tutorials/User%20Data)
 * Use SMACH Containers properly, since there are several types, and whenever possible encapsulate smaller machines inside bigger machines with the [StateMachine container](http://wiki.ros.org/smach/Tutorials/StateMachine%20container), this will make the code more readable and the visualization in ROS Smach Viewer more explicit
 * The  *def __init__(...)* in a class will only be executed once, while the *def execute(...)* will be executed everytime the class is called. So whenever possible declare queries and other variables that won't change over time in the *def __init__(...)*
 * Avoid using *sleeps* (rospy.sleep()), whenever possible let the Executive run as fast as it can since the timming of actions, like moving or grasping, might change after improvements in outside code
-* Always assume Amigo is in his default posture. If you change Amigo's posture, such as the spindle height, head pan and tilt or arm position, don't forget to reset them into place.
+* You should (bel able to) assume the robot is in a safe, default posture. If you put the robot in an unsafe posture, don't forget to reset it into a safe posture again so the assumption stays true.
 * Re-use state( machine)s already available. For example, to learn the name of a person (which includes asking for the name, listening and requesting confirmation):
 ```bash
 self.response = self.ask_user_service_get_learn_person_name('name', 3, rospy.Duration(60))
 ```
-* It is preferable to have more states with less complexity than less states that execute several actions, makes debugging easier
+* It is preferable to have more states with less complexity than less states with more complexity:
+ * makes debugging easier
+ * allows for composition and reusability
 * In order to make Amigo more empathic make him talk when taking some decisions (in moderation), it will help debugging whitout looking at the console and it will make him more predictable to the people watching.
-* Avoid using blocking sentences when speaking:
+ * Avoid using blocking sentences when speaking:
 ```bash
 self.robot.speech.speak("Going to the last place where I saw people.", block=False)
 ```
@@ -119,8 +118,11 @@ You can start an Executive in two ways, that are basically the same. You can exe
 
 ```bash
 rosrun challenge_<NAME OF PACKAGE> <NAME OF EXECUTIVE>
+```
 
-ex: rosrun challenge_cocktail_party cocktail_party.py
+eg:
+```bash
+rosrun challenge_cocktail_party challenge_cocktail_party.py
 ```
 
 Or you can directly execute the Python script (make sure that you either provide the complete path to the file or that you are in the *src* folder :
@@ -140,9 +142,3 @@ amigo-console
 ```
 
 Amigo Console is actually a Python interpreter, with some objects and functions already set up for you. This means so you can run queries live and see their output in the command window but also use any other Python stuff you'd like.
-
-## SMACH
-
-**When starting the executive, Amigo says it can't see (or something similar)**:
-
-This means that there is currently no perception module running, or that at least the service /start_perception is not available. Make sure you run [[pein_supervisor]] or at least [[blob_clustering]], **?** or another perception module before starting the executive.
