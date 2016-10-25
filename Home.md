@@ -8,13 +8,13 @@ Although you can create an Executive that doesn't interact with the [[Using_the_
 
 # Creating a SMACH Challenge Executive
 
-## Introduction 
+## Introduction
 
 An Executive is a general name to the type of software module you are about to develop. You can use different languages and libraries to do this, in this example we will use Python and [ROS Smach](http://wiki.ros.org/smach).
 
 It is advisable to have some experience with both of these tools, therefore you should start by reading a simple tutorial on Python and the official tutorials from [ROS Smach Tutorials](http://wiki.ros.org/smach/Tutorials) (sections 1 and 2 should be enough to start with).
 
-## Preparations 
+## Preparations
 
 In your user folder, create a new package called *challenge_<NAME OF PACKAGE>* and add *[[robot_skills]]*, *[[robot_smach_states]]* and optionally *[[psi]]* to the dependencies. For example:
 
@@ -48,9 +48,9 @@ chmod +x <NAME OF EXECUTIVE>.py
 ```
 
 
-## Base for a SMACH Executive 
+## Base for a SMACH Executive
 
-In order to sucessfuly run an Executive you first need to have a basic strucute that imports all necessary information and prepares the main state machine. 
+In order to sucessfuly run an Executive you first need to have a basic strucute that imports all necessary information and prepares the main state machine.
 
 It is advisable that you use a good editor, such as [[Sublime]], to edit your Executioner, this will make it more readable and prevent confusions between *spaces* and *tabs*.
 
@@ -103,7 +103,7 @@ class NameOfExecutive(smach.StateMachine):
 # main entry point of the script##
 if __name__  '__main__':
     rospy.init_node('executive_NameOfExecutive')
- 
+
     amigo = Amigo(wait_services=True)
 
     machine = NameOfChallenge(amigo)
@@ -116,7 +116,7 @@ if __name__  '__main__':
     introserver.start()
 
     #---------------------------------
-    # Initialize some variables here 
+    # Initialize some variables here
     #---------------------------------
 
     # Execute the executive in a try-catch block
@@ -133,7 +133,7 @@ if __name__  '__main__':
 This snipet of code shows the three main parts in which the skeleton of a Executive should be divided: the imports and global variable definition (avoid globals...), the classes that will make up the state machine, and finnally the main entry point where you define things like the *amigo* variable which you will need later as a parameter in many functions that interact with AMIGO, and the actual *machine* thats going to be executed.
 
 
-Another way you could do it is the following: 
+Another way you could do it is the following:
 
 
 ```python
@@ -154,7 +154,7 @@ class NameOfTheChallenge(smach.StateMachine):
         # load the knowledge file to the reasoner. The first predicate of load_database/2 is the ROS package in
         # which the file is located, the second argument is the relative path
         robot.reasoner.query(Compound("load_database", "challenge_NameOfTheChallenge", 'knowledge/NameOfTheChallenge.pl'))
-        
+
         # assert to the reasoner which challenge will be run
         robot.reasoner.assertz(Compound("challenge", "NameOfTheChallenge"))
 
@@ -165,40 +165,44 @@ class NameOfTheChallenge(smach.StateMachine):
 ##
 if __name__  '__main__':
     rospy.init_node('executioner')
-    
+
     util.startup(NameOfTheChallenge)
 ```
 
-##
-# Do Not Forget
+## Do Not Forget
 
 * **Do not forget to add an initial pose to your executive!**
 Amigo needs an initial pose to know exactly where it is, e.g. in front of the door of the environment or arena. 
 To set this, you can use the Set_initial_pose-state: Set_initial_pose(robot, <name of the initial base_pose>).
 It is included in the high-level state StartChallengeRobust
 
-## Tips 
+## Tips
 
 * Remember that almost every state should have a fallback in case of failure, otherwise you will get unexpected behaviour
 * Avoid using global variables, its makes it much harder to debugg
 * Avoid using the reasoner as storage for smaller variables, such as counters. Querying the Reasoner takes more time than just reading a local variable
 * You can exchange information between states in two ways:
 ** Use the reasoner as a database, so you assert something and then query it back
-** Pass [http://wiki.ros.org/smach/Tutorials/User%20Data User Data] between states (recommended)
-* Use SMACH Containers properly, since there are several types, and whenever possible encapsulate smaller machines inside bigger machines with the [http://wiki.ros.org/smach/Tutorials/StateMachine%20container StateMachine container], this will make the code more readable and the visualization in ROS Smach Viewer more explicit
+** Pass [User Data](http://wiki.ros.org/smach/Tutorials/User%20Data) between states (recommended)
+* Use SMACH Containers properly, since there are several types, and whenever possible encapsulate smaller machines inside bigger machines with the [StateMachine container](http://wiki.ros.org/smach/Tutorials/StateMachine%20container), this will make the code more readable and the visualization in ROS Smach Viewer more explicit
 * The  *def __init__(...)* in a class will only be executed once, while the *def execute(...)* will be executed everytime the class is called. So whenever possible declare queries and other variables that won't change over time in the *def __init__(...)*
 * Avoid using *sleeps* (rospy.sleep()), whenever possible let the Executive run as fast as it can since the timming of actions, like moving or grasping, might change after improvements in outside code
 * Always assume Amigo is in his default posture. If you change Amigo's posture, such as the spindle height, head pan and tilt or arm position, don't forget to reset them into place.
 * Re-use state machines already available. For example, to learn the name of a person (which includes asking for the name, listening and requesting confirmation):
-** ```bashself.response = self.ask_user_service_get_learn_person_name('name', 3, rospy.Duration(60))```
+```bash
+self.response = self.ask_user_service_get_learn_person_name('name', 3, rospy.Duration(60))
+```
 * It is preferable to have more states with less complexity than less states that execute several actions, makes debugging easier
 * In order to make Amigo more empathic make him talk when taking some decisions (in moderation), it will help debugging whitout looking at the console and it will make him more predictable to the people watching.
 * Avoid using blocking sentences when speaking:
-** ```bashself.robot.speech.speak("Going to the last place where I saw people.", block=False)```
+```bash
+self.robot.speech.speak("Going to the last place where I saw people.", block=False)
+```
 * Use standart names for the most common outcomes of states, e.g. *Done*, *Aborted*, *Failed*
 * As in other programming languages it is necessary to initialize some variables before you use them. If you querie the reasoner for a specific variable that has never been asserted or rectracted it will generate an exception. You can initialize variables in the Reasoner simply by retracting them in the begginging of your state machine:
-** ```python
-amigo.reasoner.query(Compound('retractall', Compound('goal', 'X')))```
+```python
+amigo.reasoner.query(Compound('retractall', Compound('goal', 'X')))
+```
 
 # Running a SMACH Executive
 
