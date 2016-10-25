@@ -5,7 +5,8 @@ An *Executive* is a software module that acts as the highest level behaviour pla
 One key thing to keep in mind is that **every action can fail**, either occasionally or frequently. States should return a transition such as "failed" when they do, and an executive should handle this correctly, and have a back-up plan.
 
 Although you can create an Executive that doesn't interact with the [ED world model](https://github.com/tue-robotics/ed), using it allows you to make a much smarter robot.
-Via the ED API, you can query where objects of a certain type and name are.
+Via the ED API, you can query where objects of a certain type and name are. 
+You can use [[Designators]] to define what type of objects you want to use and resolve the exact position and ID of the object only at runtime. 
 
 # Creating a SMACH Challenge Executive
 
@@ -135,7 +136,7 @@ Or you can directly execute the Python script (make sure that you either provide
 
 ## Amigo Console
 
-Amigo Console is a powerful tool that allows you to issue commands to Amigo and querie the Reasoner even while running a challenge. It depends on **Amigo's Middleware** (*amiddle*), so make sure it is running before starting it with:
+Amigo Console is a powerful tool that allows you to issue commands to Amigo and query ED even while running a challenge. It depends on **Amigo's Middleware** (*amiddle*), so make sure it is running before starting it with:
 
 ```bash
 amigo-console
