@@ -5,7 +5,7 @@ Using designators has several sides: simply using existing classes for designato
 import robot_smach_states.util.designators as ds
 ```
 
-# I want to pass a string from one state to another
+## I want to pass a string from one state to another
 ```python
 variable_des = ds.VariableDesignator("Original_value")
 
@@ -13,21 +13,21 @@ states.WritingState(robot, variable_des.writeable) #Indicate that this state can
 states.NormalState(robot, varibale_des) #No special indication needed
 ```
 
-# I want to specify a specific Entity
+## I want to specify a specific Entity
 ```python
 entity_des = ds.EntityByIdDesignator(robot, id="abcdef1234", name="entity_des")
 
 states.DoSomethingWithEntity(robot, entity_des)
 ```
 
-# I want to specify an arm for grabbing
+## I want to specify an arm for grabbing
 ```python
 empty_arm_des = ds.UnoccupiedArmDesignator(robot.arms, robot.arms[name="empty_arm_designator")
 
 states.DoSomethingWithArm(robot, empty_arm_des)
 ```
 
-# I want to specify an arm for placing some item
+## I want to specify an arm for placing some item
 ```python
 current_item = ds.EntityByIdDesignator(robot, id="abcdef1234", name="entity_des") 
 #o place something, use the arms that is holding that thing
@@ -37,7 +37,7 @@ states.DoSomethingWithArmThatHoldsAnItem(robot, empty_arm_des)
 ```
 
 # Using designators in a state (machine) 
-# My state needs a designator resolving to some type
+## My state needs a designator resolving to some type
 For example, the entityDes below should resolve to an EntityInfo. You can check the resolve_type of the designator and see if it matches. 
 If it fails, you'll get an exception when the challenge starts. 
 ```python
@@ -56,7 +56,7 @@ class SomeState(smach.State):
             #deal with it
 ```
 
-# My state needs to write something and should check whether a designator is writeable
+## My state needs to write something and should check whether a designator is writeable
 For example, the entityDes below should resolve to an EntityInfo. You can check the resolve_type of the designator and see if it matches. 
 If it fails, you'll get an exception when the challenge starts. 
 ```python
@@ -73,7 +73,7 @@ class SomeState(smach.State):
          self.variableDes.write(value)
 ```
 
-# Creating your own designator 
+## Creating your own designator 
 To implement your own designators, be sure to inherit from another designator class.
 That way, all checks and introspection stuff works out of the box. 
 
