@@ -39,9 +39,9 @@ More info: https://github.com/tue-robotics/image_recognition and https://github.
 
 #### Annotated verified images
 
-~/MEGA/data/$(arg robot_env)/training_data/annotated/verified
+`~/MEGA/data/$(arg robot_env)/training_data/annotated/verified`
 
 #### Tensorflow output graph and labels
 
-~/MEGA/data/$(arg robot_env)/models/tensorflow_ros/output_labels.txt
-~/MEGA/data/$(arg robot_env)/models/tensorflow_ros/output_graph.pb
+`~/MEGA/data/$(arg robot_env)/models/tensorflow_ros/output_labels.txt`
+`~/MEGA/data/$(arg robot_env)/models/tensorflow_ros/output_graph.pb`
