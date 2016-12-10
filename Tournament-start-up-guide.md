@@ -11,3 +11,26 @@
 - Get a table to put the objects on
 - Get the turning table
 
+![](http://i.imgur.com/c4F3rw1.jpg)
+
+### Annotate objects
+
+- Start the `freenect` driver: `roslaunch freenect_launch freenect.launch`
+- Start the annotation GUI: `rosrun image_recognition_rqt annotation_gui`
+- Annotate some images (minimum of 20 per object) - Use the turning table to get images from different perspective
+
+More info: https://github.com/tue-robotics/image_recognition
+
+### Now train the neural net
+
+- Start the GUI: `rosrun tensorflow_ros_rqt train_gui`
+
+More info: https://github.com/tue-robotics/image_recognition and https://github.com/tue-robotics/image_recognition/tree/master/tensorflow_ros_rqt
+
+- Use `1000 steps` and `100 batch` or ask @Rayman (Ramon Wijnands)
+
+### Test the perception
+
+- Start the GUI `rosrun image_recognition_rqt test_gui`
+
+More info: https://github.com/tue-robotics/image_recognition and https://github.com/tue-robotics/image_recognition/tree/master/image_recognition_rqt
