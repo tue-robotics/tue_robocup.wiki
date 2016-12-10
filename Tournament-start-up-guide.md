@@ -34,3 +34,14 @@ More info: https://github.com/tue-robotics/image_recognition and https://github.
 - Start the GUI `rosrun image_recognition_rqt test_gui`
 
 More info: https://github.com/tue-robotics/image_recognition and https://github.com/tue-robotics/image_recognition/tree/master/image_recognition_rqt
+
+### Put everything in the right directory
+
+#### Annotated verified images
+
+~/MEGA/data/$(arg robot_env)/training_data/annotated/verified
+
+#### Tensorflow output graph and labels
+
+~/MEGA/data/$(arg robot_env)/models/tensorflow_ros/output_labels.txt
+~/MEGA/data/$(arg robot_env)/models/tensorflow_ros/output_graph.pb
