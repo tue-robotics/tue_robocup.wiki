@@ -9,4 +9,8 @@ link naar sergio bringup https://github.com/tue-robotics/sergio_bringup
 link naar software architecture http://tue-robotics.github.io/software-architecture/
 
 ##Software Architecture##
-A general overview of all the software repositories involved in making Amigo and Sergio do their things is shown in this figure: The [Software Architecture](http://tue-robotics.github.io/software-architecture/). It clearly shows all the basic building blocks invoved. Each block shows the literal names (between brackets) of the repositorie(s) involved.
+A general overview of all the software repositories involved in making Amigo and Sergio do their things is shown in this figure: The [Software Architecture](http://tue-robotics.github.io/software-architecture/). It clearly shows all the basic building blocks involved. Each block shows the literal names (between brackets) of the repositorie(s) involved.
+
+Before a challenge can be executed the system must be brought into a starting state. Both Amigo and Sergio have their own 'bringup' sequence.
+* Amigo: amigo_bringup at <https://github.com/tue-robotics/amigo_bringup>
+* Sergio: sergio_bringup at <https://github.com/tue-robotics/sergio_bringup>
