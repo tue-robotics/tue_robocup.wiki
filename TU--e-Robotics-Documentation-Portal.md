@@ -21,6 +21,19 @@ The repositories can be divided in a number of categories:
     - sergio_bringup
     - sergio_description
 * World model
+    - ar_marker_detector
+    - ed
+    - ed_gui_server
+    - ed_perception
+    - ed_localization
+    - ed_navigation
+    - ed_object_models
+    - ed_robocup
+    - ed_rviz_plugins
+    - ed_sensor_integration
+    - ed_tutorials
+    - qr_detector_zbar
+
 * Manipulation
 * Navigation
 * Head movement
