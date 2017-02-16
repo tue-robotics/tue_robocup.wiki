@@ -7,7 +7,19 @@ A general overview of all the software repositories involved in making Amigo and
 
 The repositories can be divided in a number of categories:
 * Low level control 
+    - amigo_hardware
+    - sergio_hardware
+    - rtt_control_components
+    - rtt_soem
+    - rtt
+    - tue_ethercat_drivers
+    - dashboard
 * Robot configuration
+    - robot_launch_files
+    - amigo_bringup
+    - amigo_description
+    - sergio_bringup
+    - sergio_description
 * World model
 * Manipulation
 * Navigation
