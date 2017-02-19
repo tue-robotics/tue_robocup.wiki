@@ -25,7 +25,7 @@ A RoboCup challenge or any other application is a task description or recipe. Li
 Robot_smach_states provide a library of reusable actions (e.g. Grab) and describe ''how'' to do something. Designators provide the other half of the recipe: ''with what'' to do something.
 Designators thus allow to separate the how of a task from the 'with what' of a task. The how is reusable through robot_smach_states between RoboCup challenges/applications, while the application-specific parts are captured in designators.
 
-#Introductiom
+#Introduction
 A designator can resolve to any python object, depending on how its .resolve()-method is implemented.
 Thus, it can resolve to an Ed Entity, a PointStamped, a string, an Arm of the robot etc. and a Python list just as well. 
 
