@@ -7,6 +7,7 @@
 - Get two people
 - Take the kinect with the camera stand 
 - Take a computer with the `ros-kinetic-freenect-launch` and `ros-kinetic-image-recognition` packages installed
+- If you had to install the packages, execute 'rospack profile' to reindex the package list
 - Get the object
 - Get a table to put the objects on
 - Get the turning table
@@ -15,8 +16,8 @@
 
 ### Annotate objects
 
-- Start the `freenect` driver: `roslaunch freenect-launch freenect.launch`
-- Start the annotation GUI: `rosrun image-recognition-rqt annotation_gui`
+- Start the `freenect` driver: `roslaunch freenect_launch freenect.launch`
+- Start the annotation GUI: `rosrun image_recognition_rqt annotation_gui`
 - Annotate some images (minimum of 20 per object) - Use the turning table to get images from different perspective
 
 More info: https://github.com/tue-robotics/image_recognition
