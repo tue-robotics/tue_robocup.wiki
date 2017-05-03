@@ -6,7 +6,7 @@
 
 - Get two people
 - Take the kinect with the camera stand 
-- Take a computer with the `freenect_launch` and `image_recognition` packages installed
+- Take a computer with the `ros-kinetic-freenect-launch` and `ros-kinetic-image-recognition` packages installed
 - Get the object
 - Get a table to put the objects on
 - Get the turning table
