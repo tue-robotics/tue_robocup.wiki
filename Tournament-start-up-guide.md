@@ -6,7 +6,7 @@
 
 - Get two people
 - Take the kinect with the camera stand 
-- Take a computer with the `ros-kinetic-freenect-launch` and `ros-kinetic-image-recognition` packages installed
+- Take a computer with the `ros-kinetic-freenect-launch` and `ros-kinetic-image-recognition` packages installed (`sudo apt install ros-kinetic-freenect-launch ros-kinetic-image-recognition`)
 - If you had to install the packages, execute 'rospack profile' to reindex the package list
 - Get the object
 - Get a table to put the objects on
