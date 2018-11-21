@@ -24,9 +24,9 @@ More info: https://github.com/tue-robotics/image_recognition
 
 ### Now train the neural net
 
-- Start the GUI: `rosrun tensorflow_ros_rqt train_gui`
+- Start the GUI: `rosrun image_recognition_tensorflow_rqt train_gui`
 
-More info: https://github.com/tue-robotics/image_recognition and https://github.com/tue-robotics/image_recognition/tree/master/tensorflow_ros_rqt
+More info: https://github.com/tue-robotics/image_recognition and https://github.com/tue-robotics/image_recognition/tree/master/image_recognition_tensorflow_rqt
 
 - Use `1000 steps` and `100 batch` or ask @Rayman (Ramon Wijnands)
 
