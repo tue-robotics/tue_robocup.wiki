@@ -1,5 +1,3 @@
-## Perception training
-
 ### Get your set-up ready
 
 - Get two people
