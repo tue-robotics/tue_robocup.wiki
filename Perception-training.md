@@ -1,6 +1,4 @@
-# Tournament start-up guide
-
-## Train perception
+## Perception training
 
 ### Get your set-up ready
 
