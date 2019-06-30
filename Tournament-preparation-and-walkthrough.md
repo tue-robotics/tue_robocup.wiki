@@ -11,6 +11,7 @@
 * Make sure the network setup is proper and stable
 * Make a map of the arena (gmapping)
 * Model furniture and place it in the world model
+* Arrange network setup
 * Train the object set (with robot and/or seperate camera)
 * Test the basic functionalities: speech, object recognition etc
 
